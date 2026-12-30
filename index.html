@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-TW">
+<head><meta name="hongbao-api" content="https://lammens-cloud.tail538586.ts.net:10000"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; media-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://lammens-cloud.tail538586.ts.net:10000; base-uri &#x27;none&#x27;; form-action &#x27;self&#x27;; object-src &#x27;none&#x27;"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#781e27"><title>新年快樂 · Lucky Hongbao 2027</title><link rel="icon" href="data:,"><link rel="preload" as="image" href="/LuckyHongbao2027-web/assets/art/cabinet.webp"><link rel="preload" as="image" href="/LuckyHongbao2027-web/assets/art/bitcoin.webp"><link rel="preload" as="image" href="/LuckyHongbao2027-web/assets/art/win-toast-red.webp"><link rel="preload" as="image" href="/LuckyHongbao2027-web/assets/art/aud-toast-blue.webp"><link rel="stylesheet" href="/LuckyHongbao2027-web/assets/style.css"><link rel="stylesheet" href="/LuckyHongbao2027-web/assets/art.css"><script src="/LuckyHongbao2027-web/assets/scenery.js" defer></script><script src="/LuckyHongbao2027-web/assets/audio.js" defer></script><script src="/LuckyHongbao2027-web/assets/gameplay.js" defer></script><link rel="stylesheet" href="/LuckyHongbao2027-web/assets/bonus.css"><link rel="stylesheet" href="/LuckyHongbao2027-web/assets/celebration.css"><link rel="stylesheet" href="/LuckyHongbao2027-web/assets/finale.css"><script src="/LuckyHongbao2027-web/assets/celebration.js" defer></script><script src="/LuckyHongbao2027-web/assets/bonus.js" defer></script><script src="/LuckyHongbao2027-web/assets/transport.js" defer></script><script src="/LuckyHongbao2027-web/assets/statistics.js" defer></script><script src="/LuckyHongbao2027-web/assets/app.js" defer></script></head>
+<body class="is-home">
+<audio id="background-music" src="/LuckyHongbao2027-web/assets/audio/jazz-lofi.mp3" preload="metadata" loop playsinline hidden aria-hidden="true"></audio>
+<div id="scenery" aria-hidden="true"><div class="scene-plane">
+  <img class="scene-home" src="/LuckyHongbao2027-web/assets/art/background-home-red.webp" width="941" height="1672" alt="" decoding="async" fetchpriority="high">
+  <img class="scene-game" src="/LuckyHongbao2027-web/assets/art/background-game.webp" width="941" height="1672" alt="" decoding="async">
+  <div class="scene-home-lights"></div><div class="scene-game-lights"></div><div class="scene-particles"></div>
+</div></div>
+<div class="paper-grain" aria-hidden="true"></div>
+<main>
+  <header class="topline"><span>一份心意・一份好運</span><span>丁未年 · 2027</span></header>
+  <div class="lantern left" aria-hidden="true"><i></i></div><div class="lantern right" aria-hidden="true"><i></i></div>
+  <section class="heading"><h1><img src="/LuckyHongbao2027-web/assets/art/title-logo.webp" width="1774" height="887" alt="好運紅包 · Lucky Hongbao 2027"></h1></section>
+  <section id="welcome-art" class="welcome-art" aria-label="新年紅包"><img src="/LuckyHongbao2027-web/assets/art/hongbao.webp" width="256" height="256" alt="紅包"></section>
+  <button id="sound-toggle" class="sound-toggle" aria-pressed="true" aria-label="關閉音效">♪ 音效開啟</button>
+  <div id="mode" class="mode" hidden>獻給你的新年小驚喜</div>
+  <section id="machine" class="machine" hidden aria-label="新年幸運轉輪"><img class="cabinet-art" src="/LuckyHongbao2027-web/assets/art/cabinet.webp" width="1188" height="1324" alt=""><div class="marquee" aria-hidden="true"></div>
+    <div class="reel-frame"><div class="reels" id="reels" aria-label="轉輪結果"><div class="reel"><img class="reel-symbol" src="/LuckyHongbao2027-web/assets/art/bitcoin.webp" alt=""></div><div class="reel"><img class="reel-symbol" src="/LuckyHongbao2027-web/assets/art/hongbao.webp" alt=""></div><div class="reel"><img class="reel-symbol" src="/LuckyHongbao2027-web/assets/art/goat.webp" alt=""></div></div><div class="payline" aria-hidden="true"></div></div>
+    
+    <div class="meter"><div><span id="balance-label">新年祝福</span><strong id="balance">好運滿滿</strong><small id="unit">福氣轉進來</small></div><div class="cost"><span>下次轉動</span><strong id="cost">免費</strong><small class="cost-unit">$atoshis</small></div></div>
+    <div class="balance-conversion"><span id="balance-aud" class="aud-value"></span></div>
+    <button id="lever" class="lever" aria-label="往下拉或輕點，轉動幸運轉輪" disabled><img class="lever-piece lever-stem" src="/LuckyHongbao2027-web/assets/art/lever-stem.webp" alt=""><img class="lever-piece lever-axle" src="/LuckyHongbao2027-web/assets/art/lever-axle.webp" alt=""><img class="lever-piece lever-ball" src="/LuckyHongbao2027-web/assets/art/lever-ball.webp" alt=""></button>
+    <div id="lever-cue" class="lever-cue" aria-hidden="true"><img src="/LuckyHongbao2027-web/assets/art/arrow.webp" width="24" height="30" alt=""><span>SPIN</span></div>
+    
+    <div id="win-popup" class="win-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <div id="win-effects" class="toast-effects" aria-hidden="true"></div>
+      <div class="toast-red"><span id="win-title">太棒了！</span><div class="toast-amount"><strong id="win-amount"></strong> <span id="win-unit">SATS</span></div></div>
+      <div class="toast-blue"><span id="win-aud" class="aud-value"></span></div>
+    </div>
+    <div class="machine-feet" aria-hidden="true"></div>
+  </section>
+  <p class="machine-conversion">1,000 SATS = 0.00001000 BTC</p>
+  <p id="hint" class="hint" hidden>點一下拉桿，或向下拉，就能開始轉動！</p>
+  <div id="message" class="message" role="status" aria-live="polite">一轉好運，迎接新的一年。</div>
+  <section id="welcome" class="welcome"><form id="login"><label for="code" lang="en">Lucky Code</label><div class="input-row"><input id="code" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100" placeholder="Enter your lucky code" required><button class="primary" id="start" type="submit" lang="en">Let's Play</button></div></form><div class="fun-option"><p lang="en">No lucky code?</p><button id="demo" class="secondary fun-button" lang="en">Play for fun</button></div><p class="fun-note">免費體驗，轉出新年好心情。</p></section>
+  <section id="controls" hidden><button id="replay" class="primary claim" hidden>再玩一次 · Play again ↻</button><button id="claim" class="primary claim" disabled>領取獎金</button><p id="notice">這是送給你的新年小遊戲，不需要付費或儲值！</p><button id="home" class="text-button">回到首頁</button></section>
+  <p class="unit-info">1,000 $atoshis = 0.00001000 BTC</p>
+  <footer><span>平安喜樂</span><i>✦</i><span>好運旺來</span><i>✦</i><span>心想事成</span></footer>
+<details class="privacy-info"><summary>Privacy · 遊玩紀錄</summary><p>為了保存紅包進度與了解遊玩情況，本遊戲會記錄瀏覽器與連線識別碼、遊玩活動、裝置及大約的國家與城市。無 GPS 定位，不保存完整 IP。連線紀錄保留 90 天；紅包與領取紀錄由主辦人保管。</p><label><input id="statistics-enabled" type="checkbox" checked> 允許匿名遊玩統計</label><p>關閉統計不影響遊戲；專屬紅包的進度與領取紀錄仍會安全儲存。</p></details>
+</main>
+<dialog id="jackpot-intro" aria-label="JACKPOT"><div class="jackpot-intro-art"><img class="jackpot-title-art" src="/LuckyHongbao2027-web/assets/art/jackpot-title.png" alt="JACKPOT" width="2172" height="724"></div></dialog>
+<div id="jackpot-stage" class="jackpot-stage" hidden role="status"><div id="stage-confetti" class="confetti" aria-hidden="true"></div><span class="jackpot-stars">₿ · ₿ · ₿</span><p>JACKPOT</p><h2>＋<span id="jackpot-gain"></span> <small>$atoshis</small></h2><span id="jackpot-aud" class="aud-value"></span><div class="jackpot-progress"><i></i></div></div>
+<div id="coin-burst" class="coin-burst" aria-hidden="true"></div>
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <div class="confirm-panel">
+    <div class="confirm-frame">
+      <img id="confirm-art" src="/LuckyHongbao2027-web/assets/art/confirm-question.webp" alt="" width="1179" height="1065">
+      <div class="confirm-copy"><h2 id="confirm-title">咩～現在就要領取紅包嗎？</h2><p id="confirm-text">還有新年驚喜等著你喔！</p><p id="confirm-extra" hidden>真的建議你再玩一下喔！✨</p></div>
+    </div>
+    <div class="confirm-actions"><button id="continue" class="secondary" autofocus>繼續玩</button><button id="confirm-claim" class="primary">我要領取</button></div>
+  </div>
+</dialog>
+
+<dialog id="reward" aria-labelledby="reward-title">
+  <div class="reward-content">
+    <div id="celebration" class="confetti" aria-hidden="true"></div>
+    <div id="bitcoin-rain" class="bitcoin-rain" aria-hidden="true"></div>
+    <div class="reward-bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="reward-copy">
+      <div id="jackpot-banner" class="jackpot-banner"><img src="/LuckyHongbao2027-web/assets/art/jackpot-title.png" width="2172" height="724" alt="JACKPOT"></div>
+      <div class="reward-greeting"><h2 id="reward-title">恭喜中大獎！</h2><p id="reward-wish">羊年行大運，健康快樂！</p></div>
+      <div class="reward-amount">
+        <div class="reward-total"><strong id="reward-balance"></strong><span id="reward-unit"> $atoshis</span></div>
+        <div class="reward-sparkles" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
+        <small id="btc"></small>
+        <div class="reward-aud-plaque"><small id="reward-aud" class="aud-value"></small></div>
+      </div>
+      <p id="final-gain" class="final-gain"><span id="final-gain-amount"></span> <small>SATS</small></p>
+      <div id="payment-details"><p id="payment-note">紅包已為你保留。領取功能準備中，尚未付款。</p><button id="payout" class="primary" disabled>領取功能準備中</button></div>
+      <button id="reward-home" class="text-button">回到首頁</button>
+    </div>
+  </div>
+  <button id="show-payout" class="primary">領取我的比特幣獎金</button>
+</dialog>
+<dialog id="bonus" aria-labelledby="bonus-title" aria-describedby="bonus-instruction">
+<div class="bonus-panel">
+  <div class="bonus-cabinet">
+    <img class="bonus-frame" src="/LuckyHongbao2027-web/assets/art/bonus-frame-red.png" alt="" width="1122" height="1402">
+    <div class="bonus-bulbs" aria-hidden="true"></div>
+    <h2 id="bonus-title"><img class="bonus-title-art" src="/LuckyHongbao2027-web/assets/art/bonus-title.png" alt="BONUS" width="2172" height="724"></h2>
+    <div class="bonus-content">
+      <div class="bonus-heading">
+        <p class="bonus-counter"><span id="bonus-total">50,000</span> <small>SATS</small></p>
+        <div class="bonus-aud-plaque"><span id="bonus-aud" class="aud-value"></span></div>
+        <p id="bonus-instruction">選擇 3 個幸運紅包！</p>
+      </div>
+      <div class="bonus-tray">
+        <div id="bonus-envelopes" aria-label="五個幸運紅包"></div>
+        <p id="bonus-reveal" role="status" aria-live="polite"></p>
+        <div class="bonus-meta"><span id="bonus-balance"></span><span id="bonus-progress" aria-label="已開啟紅包">0/3</span></div>
+      </div>
+    </div>
+    <div id="bonus-effects" aria-hidden="true"></div>
+  </div>
+  <p id="bonus-fairness"></p>
+  <div class="bonus-actions"><button id="bonus-leave" type="button">稍後繼續</button><button id="bonus-claim" type="button" class="primary">領取獎金</button></div>
+</div>
+</dialog>
+</body></html>

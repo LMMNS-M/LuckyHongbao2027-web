@@ -1,0 +1,45 @@
+/* Final victory only. The existing 800 × 1067 frame and payout flow are retained. */
+.reward-bulbs,.reward-sparkles{display:none;pointer-events:none}
+.reward-total>span{font-size:14px}
+#jackpot-banner img{display:block;width:100%;height:auto;object-fit:contain}
+
+#reward.is-jackpot:not(.payment-view){width:min(420px,calc(100vw - 16px),calc((100svh - 102px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .7497657));max-width:none;max-height:calc(100svh - 16px);padding:0;overflow:visible}
+#reward.is-jackpot:not(.payment-view) .reward-content{container-type:inline-size;aspect-ratio:800/1067;padding:0;display:block;background-size:contain}
+#reward.is-jackpot:not(.payment-view) .reward-copy{position:absolute;inset:33% 8% 8.5%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;z-index:2}
+#reward.is-jackpot:not(.payment-view) #reward-home{display:none}
+#reward.is-jackpot:not(.payment-view) #jackpot-banner{width:76%;margin:0;line-height:0;letter-spacing:0;flex-shrink:0;filter:drop-shadow(0 2px 0 #8e45151f)}
+#reward.is-jackpot:not(.payment-view) .reward-greeting{width:100%;flex-shrink:0}
+#reward.is-jackpot:not(.payment-view) #reward-title{font:900 clamp(18px,6.3cqw,27px)/1.2 'PingFang TC','Noto Serif TC',serif;color:#942a20;margin:0;text-shadow:0 1px 0 #fff8df}
+#reward.is-jackpot:not(.payment-view) #reward-wish{font:600 clamp(13px,4.2cqw,17px)/1.25 'PingFang TC','Noto Serif TC',serif;color:#99602e;margin:2px 0 0;letter-spacing:.04em}
+
+#reward.is-jackpot:not(.payment-view) .reward-amount{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin:0;padding:0;flex-shrink:0;background:none;text-align:center}
+#reward.is-jackpot:not(.payment-view) .reward-total{position:relative;display:flex;justify-content:center;align-items:baseline;gap:5px;width:100%;white-space:nowrap;isolation:isolate}
+#reward.is-jackpot:not(.payment-view) .reward-total::before{content:'';position:absolute;inset:-12% -3%;z-index:-1;background:radial-gradient(ellipse,#ffe39a99,transparent 70%);pointer-events:none}
+#reward.is-jackpot:not(.payment-view) #reward-balance{position:relative;display:block;font:900 clamp(42px,16.5cqw,69px)/1.04 'Arial Black','Avenir Next',Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#be7b15;background-image:linear-gradient(110deg,transparent 38%,#fffbe8b8 47%,#fffcedd9 50%,transparent 59%),linear-gradient(180deg,#fff5bc 0%,#ecb84f 24%,#fff3ae 40%,#dea02d 49%,#ad6514 53%,#ffd879 72%,#e8ae33 89%,#b87117 100%);background-size:260% 100%,100% 100%;background-position:180% 0,0 0;background-repeat:no-repeat;animation:finale-gold-sheen 5.6s 1.2s ease-in-out infinite;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px #965514;filter:drop-shadow(0 1px 0 #fff7cd) drop-shadow(0 2px 0 #95521f)}
+#reward.is-jackpot:not(.payment-view) #reward-unit{font:800 clamp(14px,4.7cqw,20px)/1 Arial,sans-serif;letter-spacing:.04em;color:#975412;text-shadow:0 1px #fff3cc}
+#reward.is-jackpot:not(.payment-view) #btc{display:block;margin:0;font:700 clamp(18px,5.1cqw,22px)/1.2 Georgia,serif;color:#6d3b20;white-space:nowrap}
+#reward.is-jackpot:not(.payment-view) .reward-aud-plaque{display:flex;align-items:center;justify-content:center;width:57%;min-width:142px;aspect-ratio:500/119;background:url('/LuckyHongbao2027-web/assets/art/aud-toast-blue.webp') center / contain no-repeat;margin:1px 0 0}
+#reward.is-jackpot:not(.payment-view) #reward-aud{max-width:84%;margin:0;font:700 clamp(16px,4.6cqw,19px)/1.15 Georgia,'PingFang TC',serif;color:#fff0bf;text-shadow:0 1px 2px #092f40;white-space:nowrap}
+#reward.is-jackpot:not(.payment-view) #reward-aud[data-rate-status=estimated],#reward.is-jackpot:not(.payment-view) #reward-aud[data-rate-status=unavailable]{font-size:clamp(12px,3.8cqw,16px);white-space:normal}
+#reward.is-jackpot:not(.payment-view) #final-gain{margin:0;font:700 clamp(13px,4.3cqw,18px)/1.15 Georgia,serif!important;color:#95602c;letter-spacing:.02em;flex-shrink:0}
+#reward.is-jackpot:not(.payment-view) #final-gain small{font-size:.77em}
+
+#reward.is-jackpot:not(.payment-view) .reward-sparkles{display:block;position:absolute;inset:-4px -2%;pointer-events:none}
+.reward-sparkles i{position:absolute;font:20px/1 Georgia,serif;color:#c98b24;text-shadow:0 0 4px #fff8ce;animation:finale-twinkle 3.8s ease-in-out infinite;opacity:.3}
+.reward-sparkles i:nth-child(1){left:0;top:7%;font-size:16px;animation-delay:-.5s}
+.reward-sparkles i:nth-child(2){right:0;top:31%;font-size:22px;animation-delay:-2.3s}
+.reward-sparkles i:nth-child(3){left:7%;top:63%;font-size:11px;animation-delay:-1.6s}
+.reward-sparkles i:nth-child(4){right:7%;top:-5%;font-size:12px;animation-delay:-3.1s}
+#reward.is-jackpot:not(.payment-view) .reward-bulbs{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.reward-bulbs i{position:absolute;width:6%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffbd8a6 0 18%,#ffdc6b80 30%,#ffbc3933 49%,transparent 71%);opacity:.2;animation:finale-bulb-glow 3.4s ease-in-out infinite alternate}
+.reward-bulbs i:nth-child(even){animation-delay:-3.4s}
+.reward-bulbs i:nth-child(1){left:17.5%;top:30.46%}.reward-bulbs i:nth-child(2){left:27.75%;top:29.43%}.reward-bulbs i:nth-child(3){left:38.25%;top:29.05%}.reward-bulbs i:nth-child(4){left:50.125%;top:28.96%}.reward-bulbs i:nth-child(5){left:61.875%;top:28.96%}.reward-bulbs i:nth-child(6){left:72.5%;top:29.43%}.reward-bulbs i:nth-child(7){left:82.625%;top:30.46%}
+#reward.is-jackpot .rain-coin{animation-iteration-count:1;animation-name:finale-coin-fall}
+@keyframes finale-coin-fall{0%{transform:translate3d(0,0,0) scale(var(--coin-scale));opacity:0}12%{opacity:1}78%{opacity:1}100%{transform:translate3d(var(--drift),var(--fall-distance,600px),0) scale(var(--coin-scale));opacity:0}}
+@keyframes finale-gold-sheen{0%,30%{background-position:180% 0,0 0}66%,100%{background-position:-80% 0,0 0}}
+@keyframes finale-twinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(-8deg)}50%{opacity:.9;transform:scale(1.05) rotate(12deg)}}
+@keyframes finale-bulb-glow{from{opacity:.2}to{opacity:.86}}
+.celebration-paused #reward-balance,.celebration-paused .reward-sparkles i,.celebration-paused .reward-bulbs i{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#reward.is-jackpot:not(.payment-view) #reward-balance{animation:none}.reward-bulbs i{animation:none;opacity:.35}.reward-sparkles i{animation:none;opacity:.55}}
+
+@media(max-height:520px){#reward.is-jackpot:not(.payment-view) #jackpot-banner{width:62%}}

@@ -1,0 +1,56 @@
+#bonus{border:0;background:transparent;padding:0;width:min(450px,calc(100vw - 12px),calc((100svh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .79914));max-width:none;max-height:calc(100svh - 12px);overflow:auto;color:#fff0bd}
+#bonus::backdrop{background:#160b27df;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.bonus-panel{position:relative;padding-bottom:4px;text-align:center}
+.bonus-cabinet{position:relative;isolation:isolate}
+.bonus-frame{display:block;width:100%;height:auto}
+.bonus-content{position:absolute;inset:31.3% 6% 12%;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 2px #4c090b}
+.bonus-heading{display:flex;flex-direction:column;align-items:center;gap:0}
+.bonus-heading p{margin:0;font-size:15px;line-height:1.3}
+.bonus-heading .bonus-counter{font:bold clamp(32px,9vw,44px)/.9 Georgia,serif;color:#ffdd83;margin:0;white-space:nowrap}
+.bonus-counter small{font-size:14px}
+.bonus-aud-plaque{display:flex;align-items:center;justify-content:center;flex:none;width:124px;aspect-ratio:500/119;background:url('/LuckyHongbao2027-web/assets/art/aud-toast-blue.webp') center/contain no-repeat}
+.bonus-heading .aud-value{max-width:84%;color:#fff3d0;font:700 16px/1.1 Georgia,'PingFang TC',serif;text-shadow:0 1px 2px #092f40;font-variant-numeric:tabular-nums}
+.bonus-heading .aud-value[data-rate-status="estimated"],.bonus-heading .aud-value[data-rate-status="unavailable"]{font-size:12px;line-height:1}
+.bonus-heading .aud-value[data-rate-status="estimated"]{max-width:92%;white-space:nowrap}
+.bonus-heading #bonus-instruction{line-height:1.1}
+.bonus-tray{position:relative;padding-top:clamp(23px,7vw,32px)}
+#bonus-envelopes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end;padding:0 1.5%}
+.bonus-envelope{position:relative;display:block;width:100%;min-width:0;min-height:70px;aspect-ratio:375/590;margin:0;padding:0;border:0;border-radius:8px;background:transparent;box-shadow:none;perspective:500px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .5s}
+.bonus-envelope:focus-visible{outline:2px solid #fff0ae;outline-offset:3px}
+.bonus-envelope:disabled{opacity:1;cursor:default}.bonus-envelope.unchosen{opacity:.22;pointer-events:none}
+.envelope-art{display:block;position:absolute;inset:0;transform-origin:50% 85%}
+.envelope-art img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.envelope-pocket{position:absolute;bottom:0;left:0;z-index:3}
+.envelope-flap-closed{position:absolute;top:0;left:0;z-index:4;transform-origin:50% 0;backface-visibility:hidden;transition:transform .32s ease-in,opacity .12s .2s}
+.envelope-flap-open{position:absolute;bottom:100%;left:0;z-index:1;transform-origin:50% 100%;transform:rotateX(-90deg);opacity:0;transition:transform .28s .18s ease-out,opacity .08s .18s}
+.envelope-card{position:absolute;width:82%;left:9%;top:12%;z-index:2;opacity:0;transform:translateY(0);transition:transform .45s .27s cubic-bezier(.2,.8,.2,1),opacity .15s .27s}
+.envelope-value{position:absolute;top:11%;left:0;width:100%;color:#932b22;text-shadow:none;font:bold clamp(12px,3.2vw,16px)/1.2 Georgia,serif}
+.is-open .envelope-flap-closed{transform:rotateX(-110deg);opacity:0}.is-open .envelope-flap-open{transform:rotateX(0);opacity:1}
+.is-open .envelope-card{transform:translateY(-56%);opacity:1}.restored .envelope-art>*{transition:none}
+#bonus-reveal{min-height:23px;margin:4px 0 0;font:bold clamp(16px,4.7vw,21px)/1.3 Georgia,'PingFang TC',serif;color:#ffe7a0}
+.bonus-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;line-height:1.3;margin:3px 0 0;color:#fff2ce}
+#bonus-progress{font-size:16px;line-height:1.2;font-weight:bold}#bonus-fairness{font-size:13px;line-height:1.35;margin:5px 4px;color:#ffedce;text-shadow:0 1px 3px #241123}
+.bonus-actions{display:flex;justify-content:center;gap:8px;align-items:center}.bonus-actions button{width:46%;min-height:44px!important;margin:0!important;padding:7px 9px!important;font-size:15px!important}
+#bonus-leave{color:#fff1ce;background:#54203ace;border:1px solid #e5ba75;border-radius:13px}
+#bonus-effects{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#bonus-effects i{position:absolute;width:5px;height:8px;background:#ffc857;animation:bonus-particle 1.65s var(--delay) ease-out both;pointer-events:none}
+#bonus-effects i:nth-child(2n){background:#e44d32}#bonus-effects .bonus-coin{width:22px;height:22px;background:transparent url('/LuckyHongbao2027-web/assets/art/bitcoin.webp') center/contain no-repeat}
+@keyframes bonus-particle{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) rotateY(var(--spin)) scale(.7)}}
+.bonus-bulbs{position:absolute;inset:0;pointer-events:none}
+.bonus-bulbs i{position:absolute;width:5.6%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffbd8f5 0 12%,#ffe8a6a6 26%,#ffc85540 48%,transparent 72%);opacity:.2;animation:bonus-bulb-glow 1.8s ease-in-out infinite alternate}
+.bonus-bulbs i:nth-child(even){animation-delay:-1.8s}
+@keyframes bonus-bulb-glow{0%,15%{opacity:.12}85%,100%{opacity:.92}}
+.celebration-paused .bonus-bulbs i{animation-play-state:paused}
+@media(min-width:480px){#bonus-envelopes{gap:7px}}
+@media(max-width:360px){
+  .bonus-content{bottom:11%}
+  .bonus-heading .bonus-counter{font-size:32px;line-height:.87}
+  .bonus-aud-plaque{width:112px}
+  .bonus-heading .aud-value{font-size:15px;line-height:1.1}
+  .bonus-heading #bonus-instruction{font-size:14px;line-height:1}
+  .bonus-tray{padding-top:27px}
+  #bonus-reveal{min-height:21px;margin-top:3px;line-height:1.2}
+  .bonus-meta{line-height:1.2}#bonus-progress{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.bonus-envelope,.envelope-art>*{transition:none!important}#bonus-effects{display:none}}
+@media(prefers-reduced-motion:reduce){.bonus-bulbs i{animation:none;opacity:.35}}

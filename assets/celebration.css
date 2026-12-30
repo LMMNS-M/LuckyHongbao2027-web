@@ -1,0 +1,24 @@
+/* Full-screen confetti stays independent of the illustrated frames. */
+#festival-confetti{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:24;contain:strict}
+#bonus #festival-confetti,#reward #festival-confetti{z-index:3}
+#bonus .bonus-panel,#reward .reward-content,#reward #show-payout{position:relative;z-index:1}
+#jackpot-intro{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;border-radius:0;outline:none;box-shadow:none;background:transparent;color:#fff0c1}
+#jackpot-intro::backdrop{background:#180e26d4}
+.jackpot-intro-art{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.jackpot-intro-art::before{content:'';position:absolute;left:50%;top:50%;width:min(96vw,650px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd06955,transparent 65%);transform:translate(-50%,-50%);animation:jackpot-halo 1.8s ease-in-out infinite alternate}
+.jackpot-title-art{position:relative;width:min(95vw,760px);height:auto;object-fit:contain;animation:jackpot-title-arrive 3.2s cubic-bezier(.16,.85,.25,1) both;z-index:25}
+@keyframes jackpot-title-arrive{0%{opacity:0;transform:scale(.3) rotate(-8deg)}20%{opacity:1;transform:scale(1.09) rotate(2deg)}35%{transform:scale(1) rotate(-2deg)}79%{opacity:1;transform:scale(1.04) rotate(-2deg)}100%{opacity:0;transform:scale(1.15) translateY(-25px)}}
+@keyframes jackpot-halo{from{opacity:.5;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+#bonus-title{position:absolute;top:21%;left:27%;width:46%;margin:0;z-index:2;line-height:0}
+.bonus-title-art{display:block;width:100%;height:auto;pointer-events:none;object-fit:contain;filter:drop-shadow(0 3px 2px #68251744)}
+#bonus[open] .bonus-panel{animation:bonus-frame-arrive .85s cubic-bezier(.16,.85,.25,1) both;transform-origin:50% 40%}
+@keyframes bonus-frame-arrive{0%{opacity:0;transform:scale(.56) translateY(28px)}68%{opacity:1;transform:scale(1.035) translateY(-3px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.jackpot-stage{animation:jackpot-frame-arrive .95s cubic-bezier(.16,.85,.25,1) both;z-index:25}
+@keyframes jackpot-frame-arrive{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}70%{opacity:1;transform:translate(-50%,-50%) scale(1.035)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.jackpot-progress i{animation-duration:7.8s}
+#reward.is-jackpot[open]:not(.payment-view) .reward-content{animation-duration:.95s}
+.toast-effects{inset:-85% -9% 0}
+.toast-confetti{width:var(--paper-width,5px);height:var(--paper-height,8px);animation-duration:2.6s}
+.toast-red::after{content:'';position:absolute;inset:13% 8%;border-radius:40%;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 25%,#fff5b74d 50%,transparent 75%);animation:toast-gold-glow 1.4s .35s 3}
+@keyframes toast-gold-glow{0%,100%{opacity:0;transform:scaleX(.5)}50%{opacity:.75;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#festival-confetti{display:none}.jackpot-title-art,.jackpot-intro-art::before,#bonus[open] .bonus-panel,.jackpot-stage,.toast-red::after{animation:none!important}.jackpot-title-art{opacity:1}.toast-red::after{display:none}}
