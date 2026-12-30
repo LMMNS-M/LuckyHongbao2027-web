@@ -121,6 +121,7 @@ function render() {
   if(playing) showAud('balance-aud',displayBalance ?? state.balance);
   $('unit').textContent = playing?(demo?'虛擬 $atoshis':'$atoshis'):'福氣轉進來';
   $('cost').textContent = !playing || state.next_cost === 0?'免費':state.next_cost === null?'已完成':fmt(state.next_cost);
+  $('cost-unit').hidden = !playing || !state.next_cost;
   $('lever').disabled = !playing || !state.active || busy;
   $('machine').classList.toggle('is-ready',!$('lever').disabled);
   $('lever-cue').hidden = !playing || !state.active;

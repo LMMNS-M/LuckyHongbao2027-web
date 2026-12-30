@@ -1,0 +1,96 @@
+/* Fit the artwork to the available viewport, without shrinking the whole UI.
+   A size container gives the cabinet the space left by the readable controls. */
+:root{--screen-height:100vh;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+@supports(height:100dvh){:root{--screen-height:100dvh}}
+body{min-height:var(--screen-height)}
+main{height:var(--screen-height);min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:calc(8px + var(--safe-top)) max(10px,env(safe-area-inset-left)) calc(8px + var(--safe-bottom));}
+main>*{flex-shrink:0}
+.heading,body:not(.is-home) .heading,.is-home .heading{width:min(72%,calc(var(--screen-height)*.30));margin:0 auto;padding:0}
+body:not(.is-home) .heading{width:min(64%,calc(var(--screen-height)*.28))}
+.mode{font-size:14px;line-height:1.3;margin:0;text-align:center}
+.sound-toggle{top:calc(5px + var(--safe-top));right:8px;margin:0;width:44px;height:44px;min-height:44px}
+.machine-stage{width:100%;flex:1 1 0;min-height:248px;container-type:size;display:grid;place-items:center;}
+.machine{width:min(92%,calc(100cqh * .89728097));margin:0 4% 0 0;container-type:inline-size;}
+.is-home .machine-stage{display:none}
+.machine-conversion{margin:0;font:700 clamp(16px,4.4vw,20px)/1.35 Georgia,serif;letter-spacing:0}
+#hint{margin:0;padding:0;font-size:14px;line-height:1.35;max-width:100%}
+.message,.is-home .message{margin:0;min-height:21px;font-size:14px;line-height:1.4;width:100%;text-wrap:pretty}
+#controls{width:100%;padding:0 4px;display:grid;grid-template-columns:1fr 1.3fr;grid-template-areas:'home claim' 'notice notice';align-items:center;gap:0 8px}
+#claim,#replay{grid-area:claim;width:min(100%,176px);min-height:52px;margin:0 0 0 auto;padding:8px 14px;font-size:16px;aspect-ratio:3.3}
+#home{grid-area:home;margin:0;min-height:44px;padding:7px 12px;font-size:14px;letter-spacing:0}
+#notice{grid-area:notice;margin:0;font-size:13px;line-height:1.35}
+body:not(.is-home) footer{display:none}
+.is-home .welcome{width:min(94%,360px);margin:0;padding:12px 16px}
+.welcome label[lang=en]{font-size:16px;line-height:1.25;margin-bottom:6px}
+.input-row{gap:4px}
+.input-row input{min-height:46px;padding:10px 12px}
+#start{width:210px;min-height:60px;margin:2px auto;padding:10px 20px;font-size:18px}
+.fun-option{margin-top:4px;gap:0}
+.fun-option p{width:140px;font-size:14px;line-height:1.4}
+#demo{width:140px;min-height:44px;font-size:14px;padding:7px 12px}
+.fun-note{margin:6px 0 0;font-size:13px;line-height:1.4;letter-spacing:0}
+.welcome-art{width:clamp(32px,8dvh,76px);height:clamp(32px,8dvh,76px);margin:0}
+.unit-info{margin:2px 0 0;font-size:14px;line-height:1.4}
+.is-home footer{margin:2px 0 0;padding-top:4px;font-size:12px}
+/* Privacy remains reachable without adding another row below the game. */
+.privacy-info{position:absolute;left:8px;top:calc(5px + var(--safe-top));margin:0;padding:0;width:72px;max-width:none;z-index:10}
+.privacy-info summary{width:72px;height:44px;min-height:44px;font-size:13px;white-space:nowrap;text-shadow:0 1px 3px #371723}
+.privacy-info[open]{top:calc(52px + var(--safe-top));left:8px;right:8px;width:auto;max-height:calc(var(--screen-height) - 75px - var(--safe-top) - var(--safe-bottom));overflow-y:auto;padding:12px 16px;background:#102e3af5;box-shadow:0 8px 35px #0e102880;font-size:15px;line-height:1.55}
+.privacy-info[open] summary{width:100%;font-size:15px;text-align:center}
+.privacy-info[open] label{min-height:44px;font-size:15px}
+/* Compartment centres and lamp centres measured in the 1188 × 1324 image. */
+.meter{left:12%;top:68.1%;width:74%;height:13.8%;padding:0;gap:0;grid-template-columns:1fr 1fr;align-items:center}
+.meter>div,.meter>div:first-child{align-self:center;gap:3px;align-items:center;justify-content:center}
+.meter>div:first-child{transform:translateY(-5%)}
+.meter span{font-size:clamp(12px,4.2cqw,16px);line-height:1.15!important;letter-spacing:0}
+.meter strong,.meter .cost strong{font-size:clamp(23px,8.5cqw,34px);line-height:1.1!important;letter-spacing:0}
+.meter small{font-size:clamp(12px,3.8cqw,14px);line-height:1.1}
+.balance-conversion{left:30.5%;top:80.6%;width:34%;min-width:0;max-width:none}
+#balance-aud{font-size:clamp(12px,4.5cqw,16px);line-height:1.1}
+#balance-aud[data-rate-status=estimated],#balance-aud[data-rate-status=unavailable]{font-size:clamp(10px,3.6cqw,13px)}
+.cabinet-bulbs{position:absolute;inset:0;pointer-events:none;z-index:2}
+.cabinet-bulbs i{position:absolute;left:27.1%;top:21.15%;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffbd4d9 0 12%,#ffe8a6a6 23%,#ffc85540 45%,transparent 71%);opacity:.2;animation:lamp-end 4.2s ease-in-out infinite}
+.cabinet-bulbs i:nth-child(2){left:41.25%;animation-name:lamp-second}
+.cabinet-bulbs i:nth-child(3){left:57.7%;animation-name:lamp-third}
+.cabinet-bulbs i:nth-child(4){left:72.2%;animation-delay:2.1s}
+/* Six 700 ms steps: 1 → 2 → 3 → 4 → 3 → 2. Cross-fade at each step. */
+@keyframes lamp-end{0%,100%{opacity:1}16.666%,83.333%{opacity:.15}}
+@keyframes lamp-second{0%,33.333%,66.666%,100%{opacity:.15}16.666%,83.333%{opacity:.95}}
+@keyframes lamp-third{0%,16.666%,50%,83.333%,100%{opacity:.15}33.333%,66.666%{opacity:.95}}
+.scene-paused~main .cabinet-bulbs i{animation-play-state:paused}
+/* The bonus title participates in the layout instead of overlapping its counter. */
+#bonus{width:min(450px,calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)),calc((var(--screen-height) - 104px - var(--safe-top) - var(--safe-bottom)) * .8002853));max-height:calc(var(--screen-height) - 12px - var(--safe-top) - var(--safe-bottom));overflow:visible}
+.bonus-cabinet{container-type:inline-size}
+.bonus-content{inset:23% 6% 7%;display:flex;justify-content:space-between;align-items:center;gap:3px}
+#bonus-title{position:static;width:42%;margin:0;flex:none;line-height:0}
+.bonus-heading{width:100%;gap:1px}
+.bonus-heading .bonus-counter{font-size:clamp(32px,10.5cqw,44px);line-height:1}
+.bonus-aud-plaque{width:clamp(122px,37cqw,158px)}
+.bonus-heading #bonus-instruction{font-size:clamp(14px,4.2cqw,17px);line-height:1.25;margin:1px 0 0}
+.bonus-tray{width:100%;padding-top:8%;}
+#bonus-envelopes{padding:0;gap:4px}
+.bonus-envelope{min-height:0}
+.envelope-value{font-size:clamp(12px,3.5cqw,16px)}
+#bonus-reveal{min-height:21px;font-size:clamp(15px,4.7cqw,21px);line-height:1.25;margin:4px 0 0}
+.bonus-meta{font-size:clamp(12px,3.7cqw,15px);line-height:1.25;margin:3px 0 0;gap:12px;justify-content:center}
+#bonus-progress{font-size:15px}
+#bonus-fairness{font-size:13px;line-height:1.35;margin:5px 3px}
+.bonus-actions button{min-height:44px!important}
+/* Keep the final artwork and its button inside the safe viewport. */
+#reward.is-jackpot:not(.payment-view){width:min(420px,calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)),calc((var(--screen-height) - 94px - var(--safe-top) - var(--safe-bottom)) * .7497657));max-height:calc(var(--screen-height) - 12px - var(--safe-top) - var(--safe-bottom))}
+#reward.is-jackpot:not(.payment-view) .reward-content{padding:0}
+#reward.is-jackpot:not(.payment-view) .reward-copy{inset:32% 8% 12%}
+#reward #show-payout{min-height:60px;width:min(100%,244px);margin:6px auto 0;font-size:16px;padding:10px 18px}
+#confirm{max-height:calc(var(--screen-height) - 16px - var(--safe-top) - var(--safe-bottom))}
+@media(max-height:650px){
+ main{gap:2px}
+ .is-home .heading{width:min(65%,180px)}
+ .welcome-art{width:32px;height:32px}
+ .is-home footer{display:none}
+ .is-home .welcome{padding:10px 14px}
+ body:not(.is-home) .heading{width:100px}
+ .machine-stage{min-height:230px}
+}
+/* Landscape and enlarged text can scroll rather than cutting off controls. */
+@media(max-height:500px){main{height:auto;min-height:var(--screen-height)}.machine-stage{height:300px;flex:none}#bonus,#reward.is-jackpot:not(.payment-view){width:min(360px,calc(100vw - 24px));max-height:calc(var(--screen-height) - 16px);overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){.cabinet-bulbs i{animation:none;opacity:.35}}
