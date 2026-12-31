@@ -5,22 +5,10 @@ window.HongbaoTransport=(()=>{
   let token=null;
   try{token=localStorage.getItem(key);}catch{}
   const save=value=>{token=value;try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key);}catch{}};
-  const ready=(async()=>{
-    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
-    try{
-      const response=await fetch(origin+'/api/info',{credentials:'omit',cache:'no-store',signal:controller.signal});
-      if(!response.ok)return;
-      const data=await response.json();
-      if(typeof data.reset_version!=='string')return;
-      if(localStorage.getItem('hongbao-reset-version')!==data.reset_version){
-        save(null);localStorage.removeItem('hongbao-demo-v1');localStorage.removeItem('hongbao-view');
-        localStorage.setItem('hongbao-reset-version',data.reset_version);
-      }
-    }catch{}finally{clearTimeout(timeout);}
-  })();
+  // Rendering and local games never wait for the Ubuntu server.
+  const ready=Promise.resolve();
   async function fetchAPI(path,options={}){
-    await ready;
-    const {tokenOverride,...init}=options;
+    const {tokenOverride,timeoutMs=5000,...init}=options;
     const headers=new Headers(init.headers||{});
     const auth=tokenOverride===undefined?token:tokenOverride;
     if(auth)headers.set('Authorization','Bearer '+auth);
@@ -28,12 +16,30 @@ window.HongbaoTransport=(()=>{
     if(path==='login')headers.set('X-Hongbao-Client','pages');
     const context=window.HongbaoStats?.context();
     if(context)headers.set('X-Hongbao-Visit',JSON.stringify(context));
-    const response=await fetch(origin+'/api/'+path,{...init,headers,credentials:crossOrigin||path==='statistics'?'omit':'same-origin'});
-    const session=response.headers.get('X-Hongbao-Token');
-    if(response.ok&&path==='login'&&session)save(session);
-    if(response.ok&&path==='logout')save(null);
-    if(response.status===401&&path==='state')save(null);
-    return response;
+    const controller=new AbortController(),abort=()=>controller.abort();
+    init.signal?.addEventListener('abort',abort,{once:true});
+    if(init.signal?.aborted)controller.abort();
+    const timeout=setTimeout(abort,timeoutMs);
+    try{
+      const response=await fetch(origin+'/api/'+path,{...init,headers,signal:controller.signal,cache:'no-store',credentials:crossOrigin||path==='statistics'?'omit':'same-origin'});
+      const session=response.headers.get('X-Hongbao-Token');
+      if(response.ok&&path==='login'&&session)save(session);
+      if(response.ok&&path==='logout')save(null);
+      return response;
+    }finally{clearTimeout(timeout);init.signal?.removeEventListener('abort',abort);}
   }
-  return {fetch:fetchAPI,token:()=>token,ready};
+  async function checkReset(){
+    try{
+      const response=await fetchAPI('info',{timeoutMs:2500}),data=await response.json();
+      if(!response.ok||typeof data.reset_version!=='string')return;
+      const previous=localStorage.getItem('hongbao-reset-version');
+      localStorage.setItem('hongbao-reset-version',data.reset_version);
+      if(previous&&previous!==data.reset_version){
+        localStorage.removeItem('hongbao-demo-v1');localStorage.removeItem('hongbao-view');
+        window.dispatchEvent(new CustomEvent('hongbao-reset'));
+      }
+    }catch{}
+  }
+  queueMicrotask(checkReset);window.addEventListener('online',checkReset);
+  return {fetch:fetchAPI,token:()=>token,ready,origin};
 })();

@@ -94,3 +94,5 @@ body:not(.is-home) footer{display:none}
 /* Landscape and enlarged text can scroll rather than cutting off controls. */
 @media(max-height:500px){main{height:auto;min-height:var(--screen-height)}.machine-stage{height:300px;flex:none}#bonus,#reward.is-jackpot:not(.payment-view){width:min(360px,calc(100vw - 24px));max-height:calc(var(--screen-height) - 16px);overflow-y:auto}}
 @media(prefers-reduced-motion:reduce){.cabinet-bulbs i{animation:none;opacity:.35}}
+
+#resume-private{min-height:44px;margin:0;padding:6px 16px;border:1px solid #ffe4ab;border-radius:10px;color:#fff4d2;background:#791e24c9;font-size:15px}

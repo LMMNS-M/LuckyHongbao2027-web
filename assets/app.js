@@ -80,9 +80,17 @@ async function refreshRate(onOpening=false) {
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),6000);
   try {
-    const response=await HongbaoTransport.fetch('rate',{signal:controller.signal,cache:'no-store',headers:onOpening?{'X-Hongbao-Refresh':'1'}:{}});
-    if(!response.ok) throw new Error('Rate unavailable');
-    const latest=await response.json();
+    let latest;
+    try {
+      const response=await fetch('https://api.coinbase.com/v2/prices/BTC-AUD/spot',{signal:controller.signal,cache:'no-store',credentials:'omit'});
+      if(!response.ok)throw Error('Rate unavailable');
+      const price=await response.json();
+      if(price.data?.currency!=='AUD')throw Error('Invalid currency');
+      latest={rate:Number(price.data.amount),fetched_at:Date.now()/1000,estimated:false,source:'Coinbase'};
+    } catch {
+      const response=await HongbaoTransport.fetch('rate',{timeoutMs:2500,headers:onOpening?{'X-Hongbao-Refresh':'1'}:{}});
+      if(!response.ok)throw Error('Rate unavailable');latest=await response.json();
+    }
     if(!validQuote(latest)) throw new Error('Invalid rate');
     quote=latest;
     try { localStorage.setItem('hongbao-btc-aud',JSON.stringify(quote)); } catch {}
@@ -91,18 +99,15 @@ async function refreshRate(onOpening=false) {
 }
 function message(text) { $('message').textContent = text; }
 async function api(path, body) {
-  const response = await HongbaoTransport.fetch(path, {method:body === undefined?'GET':'POST',
-    headers:body === undefined?{}:{'Content-Type':'application/json','X-Hongbao':'1'},
-    body:body === undefined?undefined:JSON.stringify(body)});
-  const data = await response.json();
-  if (!response.ok) {
-    if (data.state) { state = data.state; render(); }
-    const error = new Error(data.error || '連線暫時中斷，請稍後再試。');
-    error.status = response.status;
-    throw error;
+  if(path==='login')return HongbaoSession.login(body.code);
+  if(path==='state'){
+    const saved=await HongbaoSession.resume();
+    if(saved)return saved;
+    const error=Error('首次開啟專屬紅包需要連線驗證幸運碼。');error.status=401;throw error;
   }
-  return data;
+  return HongbaoSession.mutate(path,body,state?.id);
 }
+
 function render() {
   const playing = !!state;
   HongbaoStats.setMode(demo?'demo':playing?'private':'home');
@@ -110,12 +115,15 @@ function render() {
   $('start').disabled=busy;
   $('demo').disabled=busy;
   document.body.classList.toggle('is-home', !playing);
-  $('welcome-art').hidden = playing;
+  $('welcome-art').hidden = playing || HongbaoSession.status().hasSave;
+  $('resume-private').hidden = playing || !HongbaoSession.status().hasSave;
   $('machine').hidden = !playing;
   $('mode').hidden = !playing;
   $('welcome').hidden = playing;
   $('controls').hidden = !playing;
   $('mode').textContent = !playing?'獻給你的新年小驚喜':demo?'Play for fun・虛擬獎勵':`${state.name}，這份好運送給你`;
+  if(playing&&!demo){const save=HongbaoSession.status();if(save.pending)$('mode').textContent+=' · 本機已儲存，待同步';else if(!save.online)$('mode').textContent+=' · 離線模式';}
+  $('payment-note').textContent=HongbaoSession.status().pending?'領取要求已儲存在此裝置，等待連線確認；尚未付款。':'紅包已為你保留。領取功能準備中，尚未付款。';
   $('balance-label').textContent = demo?'虛擬 $atoshis':playing?'紅包 · $atoshis':'新年祝福';
   $('balance').textContent = playing?fmt(displayBalance ?? state.balance):'好運滿滿';
   if(playing) showAud('balance-aud',displayBalance ?? state.balance);
@@ -500,7 +508,7 @@ async function startDemo(restart=false) {
   const intro=sound.launchGame();
   demo=true; pending=null;
   const saved=restart?null:readDemo();
-  state=saved?.bonus?saved:{balance:0,next_cost:0,active:true,played:false,version:0,turn:0,bonus:null};saveDemo();
+  state=saved||{balance:0,next_cost:0,active:true,played:false,version:0,turn:0,bonus:null};saveDemo();
   HongbaoStats.setMode('demo');HongbaoStats.track(saved?.bonus?'demo_resume':'demo_start',{balance:state.balance,turn:state.turn||0});
   $('code').value=''; setSymbols(['bitcoin','hongbao','goat']); render(); message('第一轉免費！之後每次轉動 2,000 虛擬 $atoshis。');
   try {await intro;} finally {busy=false;render();openPendingBonus();}
@@ -509,9 +517,8 @@ $('demo').addEventListener('click',()=>startDemo());
 $('replay').addEventListener('click',()=>startDemo(true));
 async function home() {
   if(busy) return;
-  if(!demo) {
-    try { await api('logout',{}); } catch(error) { message(error.message); return; }
-  }
+  // Returning home keeps the authenticated offline save on this device.
+  if(!demo)void HongbaoSession.sync();
   if(demo){saveDemo();HongbaoStats.track('demo_end',{balance:state.balance,turn:state.turn||0});}
   try{localStorage.removeItem('hongbao-view');}catch{}
   BonusUI.close();hideWinToast();sound.stopEffects();clearCoins(); $('reward').close(); state=null; demo=false; pending=null; render();
@@ -593,18 +600,36 @@ async function resume() {
     }
   }catch{}
   try {
-    const latest=await api('state'); state=latest; render();
+    const latest=await api('state'); if(busy||demo)return;state=latest; render();
     message('歡迎回來，你的好運都在這裡。');
     if(state.jackpot || state.claim_status==='requested') reward();
     else openPendingBonus();
   } catch(error) {
     if(error.status===401 && state) {state=null; render(); message('請重新輸入專屬幸運碼以繼續。');}
-    else if(error.status!==401) message('暫時無法連線，請稍後重新整理。');
+    else if(error.status!==401) message('本機進度仍保留，也可選擇 Play for fun。');
   }
 }
 document.addEventListener('visibilitychange',()=> {
   if(!document.hidden) {resume();refreshRate(true);} else {clearCoins();hideWinToast();}
 });
 window.addEventListener('pageshow',event=> {if(event.persisted) resume();});
+window.addEventListener('hongbao-reset',()=>{if(demo&&!busy){state=null;demo=false;BonusUI.close();render();message('遊戲已重設，可以重新開始。');}});
+$('resume-private').addEventListener('click',()=>{sound.unlock();resume();});
+let syncRefreshNeeded=false;
+window.addEventListener('hongbao-sync',event=>{
+  if(event.detail.changed)syncRefreshNeeded=true;
+  if(!busy)render();
+});
+setInterval(async()=>{
+  if(!syncRefreshNeeded||busy||demo||!state)return;
+  syncRefreshNeeded=false;
+  const saved=await HongbaoSession.state();if(busy||demo)return;
+  state=saved;render();
+  const warning=HongbaoSession.status().warning;
+  if(warning){message(warning);BonusUI.close();$('reward').close();}
+  if(state&&(state.jackpot||state.claim_status==='requested')&&!$('reward').open)reward();
+  if(!state){BonusUI.close();$('reward').close();}
+  else if(state.bonus&&!state.jackpot)openPendingBonus();
+},500);
 render(); resume(); refreshRate(true);
 setInterval(refreshRate,rateRefreshMs);
