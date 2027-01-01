@@ -123,7 +123,7 @@ function render() {
   $('controls').hidden = !playing;
   $('mode').textContent = !playing?'獻給你的新年小驚喜':demo?'Play for fun・虛擬獎勵':`${state.name}，這份好運送給你`;
   if(playing&&!demo){const save=HongbaoSession.status();if(save.pending)$('mode').textContent+=' · 本機已儲存，待同步';else if(!save.online)$('mode').textContent+=' · 離線模式';}
-  $('payment-note').textContent=HongbaoSession.status().pending?'領取要求已儲存在此裝置，等待連線確認；尚未付款。':'紅包已為你保留。領取功能準備中，尚未付款。';
+  $('payment-note').textContent=HongbaoSession.status().pending?'領取要求已儲存在此裝置，等待連線確認；尚未付款。':'紅包已為你保留。請選擇領取方式或查看付款進度。';
   $('balance-label').textContent = demo?'虛擬 $atoshis':playing?'紅包 · $atoshis':'新年祝福';
   $('balance').textContent = playing?fmt(displayBalance ?? state.balance):'好運滿滿';
   if(playing) showAud('balance-aud',displayBalance ?? state.balance);
@@ -314,6 +314,7 @@ function clearCoins() {
   clearCoinLayer($('coin-burst'));clearCoinLayer($('bitcoin-rain'));clearTimeout(rainTimer);counterGlow?.cancel();
 }
 $('reward').addEventListener('close',()=>{clearCoins();CelebrationFX.stop();});
+$('payout').addEventListener('click',()=>{if(state&&!demo)WithdrawalUI.open({amount:state.balance});});
 $('show-payout').addEventListener('click',async()=> {
   if(busy||!state||demo)return;
   busy=true;$('show-payout').disabled=true;
