@@ -17,6 +17,7 @@ window.HongbaoPrivateGame=(()=>{
       state.jackpot=last&&!bonus;
       if(bonus)state.bonus={total:gain,opened:[],complete:false,can_open:true};
       result={cost,gain,bonus,symbols:HongbaoGameplay.reelSymbols(gain,Math.random,bonus)};
+      if(last&&rules.final_symbols)result.symbols=[...rules.final_symbols];
     }else if(action.path==='bonus/open'){
       const slot=body.slot,bonus=state.bonus;
       if(!bonus?.can_open||!Number.isInteger(slot)||slot<0||slot>=5||bonus.opened.some(item=>item.slot===slot))throw Error('請選擇尚未開啟的紅包。');
